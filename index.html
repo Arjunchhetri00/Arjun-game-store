@@ -1,0 +1,203 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GameZone Nepal | Gaming Top Up</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
+body{background:#090e1b;color:white}
+header{background:#121c32;padding:18px 6%;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:24px;font-weight:bold;color:#00e5ff}
+nav a{color:white;text-decoration:none;margin-left:15px}
+.hero{text-align:center;padding:65px 15px;background:linear-gradient(120deg,#102d58,#090e1b)}
+.hero h1{font-size:38px;margin-bottom:12px}
+.hero span{color:#00e5ff}
+.hero p{color:#bbc7da}
+.section{padding:35px 6%}
+.section h2{margin-bottom:20px}
+.games,.packages{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:15px}
+.game,.package,.checkout{background:#151f35;border:1px solid #293955;border-radius:12px;padding:18px}
+.game{text-align:center;cursor:pointer}
+.game:hover,.package:hover{border-color:#00e5ff}
+.game .icon{font-size:35px;margin-bottom:10px}
+.package{margin-bottom:10px}
+.package button{margin-top:12px}
+button{border:0;border-radius:7px;padding:11px 15px;background:#00d9ff;color:#06111e;font-weight:bold;cursor:pointer}
+button:hover{background:#00a9d0}
+input{width:100%;padding:13px;margin:9px 0;background:#0c1528;border:1px solid #354665;border-radius:7px;color:white}
+label{display:block;margin-top:15px;color:#cbd5e1;font-size:14px}
+.payment{display:flex;gap:12px;flex-wrap:wrap;margin:15px 0}
+.payment button{flex:1;min-width:120px}
+.esewa{background:#42b649;color:white}
+.khalti{background:#6534a5;color:white}
+.summary{background:#0c1528;padding:15px;border-radius:9px;margin:15px 0;line-height:2}
+.status{color:#ffcf70;font-size:13px;margin-top:12px}
+footer{text-align:center;background:#121c32;padding:25px;color:#aab7cc}
+.hidden{display:none}
+@media(max-width:600px){header{flex-direction:column;gap:12px}.hero h1{font-size:29px}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">🎮 GAMEZONE NEPAL</div>
+<nav>
+<a href="#home">Home</a>
+<a href="#games">Games</a>
+<a href="#checkout">Checkout</a>
+</nav>
+</header>
+
+<section class="hero" id="home">
+<h1>LEVEL UP YOUR <span>GAME</span></h1>
+<p>Fast and convenient gaming top-ups in Nepal.</p>
+</section>
+
+<section class="section" id="games">
+<h2>Choose Your Game</h2>
+<div class="games">
+<div class="game" onclick="selectGame('Free Fire')">
+<div class="icon">🔥</div><h3>Free Fire</h3>
+</div>
+<div class="game" onclick="selectGame('Roblox')">
+<div class="icon">🧱</div><h3>Roblox</h3>
+</div>
+<div class="game" onclick="selectGame('PUBG Mobile')">
+<div class="icon">🎯</div><h3>PUBG Mobile</h3>
+</div>
+<div class="game" onclick="selectGame('Mobile Legends')">
+<div class="icon">⚔️</div><h3>Mobile Legends</h3>
+</div>
+<div class="game" onclick="selectGame('Call of Duty')">
+<div class="icon">🎮</div><h3>Call of Duty</h3>
+</div>
+</div>
+</section>
+
+<section class="section hidden" id="packageSection">
+<h2 id="gameTitle">Select Package</h2>
+<div class="packages" id="packageList"></div>
+</section>
+
+<section class="section hidden" id="checkout">
+<h2>Checkout</h2>
+<div class="checkout">
+
+<label>Your Name</label>
+<input id="customerName" placeholder="Enter your name">
+
+<label>Player ID / Username</label>
+<input id="playerID" placeholder="Enter your game ID">
+
+<div class="summary">
+<div>Game: <b id="selectedGame">-</b></div>
+<div>Package: <b id="selectedPackage">-</b></div>
+<div>Total: <b id="selectedPrice">Rs. 0</b></div>
+</div>
+
+<h3>Select Payment Method</h3>
+<div class="payment">
+<button class="esewa" onclick="pay('eSewa')">eSewa</button>
+<button class="khalti" onclick="pay('Khalti')">Khalti</button>
+</div>
+
+<p class="status" id="paymentStatus">
+Choose a package and payment method.
+</p>
+</div>
+</section>
+
+<footer>
+<h3>🎮 GAMEZONE NEPAL</h3>
+<p>Play More. Win More.</p>
+<p>© 2026 GameZone Nepal</p>
+</footer>
+
+<script>
+const products = {
+"Free Fire":[
+{name:"100 Diamonds",price:150},
+{name:"310 Diamonds",price:400},
+{name:"520 Diamonds",price:650}
+],
+"Roblox":[
+{name:"80 Robux",price:150},
+{name:"400 Robux",price:600},
+{name:"800 Robux",price:1100}
+],
+"PUBG Mobile":[
+{name:"60 UC",price:150},
+{name:"325 UC",price:650},
+{name:"660 UC",price:1250}
+],
+"Mobile Legends":[
+{name:"86 Diamonds",price:180},
+{name:"172 Diamonds",price:350}
+],
+"Call of Duty":[
+{name:"80 CP",price:150},
+{name:"420 CP",price:650}
+]
+};
+
+let currentGame="";
+let currentPackage=null;
+
+function selectGame(game){
+currentGame=game;
+currentPackage=null;
+
+document.getElementById("gameTitle").innerText=game+" Packages";
+document.getElementById("packageSection").classList.remove("hidden");
+
+document.getElementById("packageList").innerHTML=
+products[game].map((p,i)=>`
+<div class="package">
+<h3>${p.name}</h3>
+<p style="color:#00e5ff;margin-top:10px">Rs. ${p.price}</p>
+<button onclick="selectPackage(${i})">Select Package</button>
+</div>
+`).join("");
+
+document.getElementById("checkout").classList.add("hidden");
+document.getElementById("packageSection").scrollIntoView({behavior:"smooth"});
+}
+
+function selectPackage(index){
+currentPackage=products[currentGame][index];
+
+document.getElementById("selectedGame").innerText=currentGame;
+document.getElementById("selectedPackage").innerText=currentPackage.name;
+document.getElementById("selectedPrice").innerText="Rs. "+currentPackage.price;
+
+document.getElementById("checkout").classList.remove("hidden");
+document.getElementById("paymentStatus").innerText=
+"Package selected. Choose your payment method.";
+
+document.getElementById("checkout").scrollIntoView({behavior:"smooth"});
+}
+
+function pay(method){
+if(!currentPackage){
+alert("Select a package first.");
+return;
+}
+
+const name=document.getElementById("customerName").value.trim();
+const playerID=document.getElementById("playerID").value.trim();
+
+if(!name||!playerID){
+alert("Enter your name and player ID.");
+return;
+}
+
+// Demo only: no payment is initiated.
+document.getElementById("paymentStatus").innerText=
+method+" integration is not connected yet. Your order has NOT been paid. Merchant API setup is required.";
+
+}
+</script>
+</body>
+</html>
